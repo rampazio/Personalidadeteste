@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalidade 16 — Teste de Personalidade Inspirado no MBTI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter e Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Suavização de rolagem e barra de rolagem personalizada */
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Fundo decorativo com gradientes suaves -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-purple-500/10 dark:bg-purple-500/15 blur-3xl"></div>
+        <div class="absolute -bottom-40 right-1/4 w-96 h-96 rounded-full bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl"></div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-4 4m4-4l4 4M3 12h18M3 12l4-4m-4 4l4 4m14-4l-4-4m4 4l-4 4"/>
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <span class="font-display font-bold text-lg tracking-tight block leading-none">Personalidade 16</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Autoconhecimento</span>
+                </div>
+            </button>
+
+            <!-- Ações do Cabeçalho -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openExploreModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-500 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span>16 Tipos</span>
+                </button>
+
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <!-- Ícone Sol (visível no modo escuro) -->
+                    <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <!-- Ícone Lua (visível no modo claro) -->
+                    <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- ==================== TELA INICIAL ==================== -->
+        <section id="view-home" class="animate-fade-in space-y-12">
+            <!-- Hero -->
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-semibold tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    Inspirado no Modelo MBTI
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    Descubra como sua mente <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500">pensa, decide e se conecta</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Responda com sinceridade a situações reais do dia a dia e receba uma análise detalhada do seu perfil entre os 16 arquétipos de personalidade, incluindo suas funções cognitivas e pontos fortes.
+                </p>
+
+                <!-- Seletor de Modo -->
+                <div class="pt-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Escolha a duração do seu teste</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                        <!-- Modo Rápido -->
+                        <button id="mode-fast" onclick="selectMode('fast')" class="mode-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-indigo-400 dark:hover:border-indigo-500/60 transition-all relative">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-display font-bold text-base">Teste Rápido</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">~3 min</span>
+                            </div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">20 perguntas balanceadas para uma visão ágil do seu perfil.</p>
+                        </button>
+
+                        <!-- Modo Completo -->
+                        <button id="mode-full" onclick="selectMode('full')" class="mode-card text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 transition-all relative shadow-md shadow-indigo-500/10">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-display font-bold text-base flex items-center gap-1.5">
+                                    Teste Completo
+                                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500 text-white font-bold">Recomendado</span>
+                                </span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">~6 min</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">40 perguntas aprofundadas para maior precisão nos 4 eixos.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão Iniciar -->
+                <div class="pt-2">
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2.5">
+                        <span>Começar o Teste Agora</span>
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Explicação dos 4 Eixos -->
+            <div class="space-y-4">
+                <div class="text-center">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold">Os 4 Eixos da Personalidade</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">A combinação das suas preferências nestas quatro dimensões forma o seu código de 4 letras.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Eixo 1 -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Energia</span>
+                            <span class="font-display font-extrabold text-sm px-2.5 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">E vs. I</span>
+                        </div>
+                        <h3 class="font-bold text-sm mb-1.5">Extroversão vs. Introversão</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Como você recarrega suas energias e interage com o mundo: voltado para fora e conexões sociais (E) ou para dentro e reflexão (I).</p>
+                    </div>
+                    <!-- Eixo 2 -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Percepção</span>
+                            <span class="font-display font-extrabold text-sm px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">S vs. N</span>
+                        </div>
+                        <h3 class="font-bold text-sm mb-1.5">Sensação vs. Intuição</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Como você absorve informações: foco em fatos concretos, detalhes e experiência prática (S) ou em padrões, ideias e possibilidades futuras (N).</p>
+                    </div>
+                    <!-- Eixo 3 -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Decisão</span>
+                            <span class="font-display font-extrabold text-sm px-2.5 py-0.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-300">T vs. F</span>
+                        </div>
+                        <h3 class="font-bold text-sm mb-1.5">Pensamento vs. Sentimento</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Como você toma decisões: priorizando lógica objetiva, consistência e análise (T) ou valores pessoais, empatia e impacto nas pessoas (F).</p>
+                    </div>
+                    <!-- Eixo 4 -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Estilo de Vida</span>
+                            <span class="font-display font-extrabold text-sm px-2.5 py-0.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-300">J vs. P</span>
+                        </div>
+                        <h3 class="font-bold text-sm mb-1.5">Julgamento vs. Percepção</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Como você organiza sua rotina: preferindo planejamento, estrutura e decisões fechadas (J) ou flexibilidade, espontaneidade e adaptação (P).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso Legal / Disclaimer -->
+            <div class="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 flex gap-3.5 items-start">
+                <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                    <strong class="font-semibold">Aviso importante:</strong> Este teste tem fins exclusivamente educacionais e de autoconhecimento, sendo inspirado na tipologia de Myers-Briggs. Ele <strong>não substitui</strong> o instrumento oficial MBTI® aplicado e interpretado por profissionais certificados, nem constitui avaliação psicológica clínica.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TELA DO QUIZ ==================== -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto space-y-6 animate-fade-in">
+            <!-- Cabeçalho de Progresso -->
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                    <span id="quiz-counter">Pergunta 1 de 40</span>
+                    <span id="quiz-percent" class="font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Card da Pergunta -->
+            <div id="question-card" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none space-y-8">
+                <div class="min-h-[84px] flex items-center justify-center text-center">
+                    <h2 id="question-text" class="font-display text-xl sm:text-2xl font-bold leading-snug text-slate-800 dark:text-slate-100">
+                        Carregando pergunta...
+                    </h2>
+                </div>
+
+                <!-- Escala Likert de 5 Pontos -->
+                <div id="likert-options" class="space-y-3">
+                    <!-- Opções renderizadas via JS -->
+                </div>
+
+                <!-- Navegação -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        Voltar
+                    </button>
+
+                    <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+                        <span id="btn-next-label">Avançar</span>
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TELA DE RESULTADO ==================== -->
+        <section id="view-result" class="hidden space-y-8 animate-slide-up">
+            <!-- Card Principal do Arquétipo -->
+            <div id="result-hero" class="relative overflow-hidden rounded-3xl p-6 sm:p-10 text-white shadow-2xl">
+                <div class="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 text-center md:text-left">
+                    <!-- Emblema SVG -->
+                    <div id="result-icon" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+                        <!-- SVG inserido via JS -->
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider">
+                            <span id="result-temperament">Temperamento</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 justify-center md:justify-start">
+                            <h1 id="result-code" class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight">INTJ</h1>
+                            <h2 id="result-name" class="font-display text-2xl sm:text-3xl font-bold text-white/95">O Arquiteto</h2>
+                        </div>
+                        <p id="result-tagline" class="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed pt-1">
+                            Descrição curta do arquétipo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação Rápida -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3">
+                <button id="btn-copy-result" onclick="copyResultSummary()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                    <span id="copy-btn-text">Copiar Resumo do Resultado</span>
+                </button>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button onclick="openExploreModal()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm transition-colors">
+                        Explorar os 16 Tipos
+                    </button>
+                    <button onclick="restartQuiz()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 font-semibold text-sm transition-colors">
+                        Refazer Teste
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gráficos dos 4 Eixos -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-6">
+                <div>
+                    <h3 class="font-display text-xl font-bold">Seus Índices nos 4 Eixos</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Porcentagem calculada com base na intensidade das suas respostas.</p>
+                </div>
+
+                <!-- Alerta de Eixos Equilibrados (exibido dinamicamente) -->
+                <div id="balanced-alert" class="hidden p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 text-sm text-indigo-900 dark:text-indigo-200">
+                    <!-- Inserido via JS -->
+                </div>
+
+                <div id="axes-bars" class="space-y-6">
+                    <!-- Barras inseridas via JS -->
+                </div>
+            </div>
+
+            <!-- Descrição Detalhada -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                <h3 class="font-display text-xl font-bold">Sobre a sua Personalidade</h3>
+                <p id="result-description" class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                    <!-- Inserido via JS -->
+                </p>
+            </div>
+
+            <!-- Pilha de Funções Cognitivas -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-display text-xl font-bold">Pilha de Funções Cognitivas</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">A ordem em que sua mente costuma processar informações e tomar decisões no dia a dia.</p>
+                </div>
+                <div id="result-functions" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Cards inseridos via JS -->
+                </div>
+            </div>
+
+            <!-- Grid de 4 Cards: Forças, Desafios, Relacionamentos, Trabalho -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pontos Fortes -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold">Pontos Fortes</h3>
+                    </div>
+                    <ul id="result-strengths" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+                </div>
+
+                <!-- Pontos de Atenção -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold">Pontos de Atenção e Desafios</h3>
+                    </div>
+                    <ul id="result-challenges" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+                </div>
+
+                <!-- Relacionamentos e Comunicação -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold">Relacionamentos e Comunicação</h3>
+                    </div>
+                    <p id="result-relationships" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Ambiente de Trabalho e Carreiras -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold">Trabalho e Carreiras Afins</h3>
+                    </div>
+                    <p id="result-work" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    <div id="result-careers" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-5xl mx-auto px-4">
+            Personalidade 16 • Ferramenta educacional de autoconhecimento em português brasileiro. Não afiliada à Myers-Briggs Company.
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: EXPLORAR OS 16 TIPOS ==================== -->
+    <div id="modal-explore" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Cabeçalho do Modal -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button id="modal-back-btn" onclick="showExploreList()" class="hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h3 id="modal-title" class="font-display text-lg font-bold">Explorar os 16 Tipos de Personalidade</h3>
+                </div>
+                <button onclick="closeExploreModal()" aria-label="Fechar janela" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Corpo do Modal -->
+            <div id="modal-body" class="p-6 overflow-y-auto space-y-6">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA E DADOS DO APLICATIVO ==================== -->
+    <script>
+        /* ------------------------------------------------------------------
+           1. BANCO DE PERGUNTAS (40 PERGUNTAS BALANCEADAS EM PT-BR)
+           10 por eixo: 5 pontuando para o 1º polo e 5 para o 2º polo.
+           fast: true marca as 5 perguntas de cada eixo usadas no Modo Rápido.
+        ------------------------------------------------------------------ */
+        const QUESTIONS_BANK = [
+            // EIXO E / I (Energia)
+            { id: 1, axis: 'EI', pole: 'E', fast: true, text: 'Depois de uma semana puxada, sair com amigos ou conversar com pessoas novas ajuda a recarregar minha energia.' },
+            { id: 2, axis: 'EI', pole: 'I', fast: true, text: 'Preciso de momentos de silêncio e solidão para organizar meus pensamentos e recuperar o fôlego.' },
+            { id: 3, axis: 'EI', pole: 'E', fast: true, text: 'Em eventos ou reuniões com desconhecidos, costumo tomar a iniciativa para puxar assunto.' },
+            { id: 4, axis: 'EI', pole: 'I', fast: true, text: 'Prefiro ter conversas profundas com uma ou duas pessoas de confiança do que circular por um grupo grande.' },
+            { id: 5, axis: 'EI', pole: 'E', fast: true, text: 'Penso melhor quando consigo falar minhas ideias em voz alta e debatê-las com outras pessoas.' },
+            { id: 6, axis: 'EI', pole: 'I', fast: false, text: 'Antes de dar minha opinião em uma reunião, prefiro ouvir bastante e refletir internamente.' },
+            { id: 7, axis: 'EI', pole: 'E', fast: false, text: 'Ambientes movimentados e cheios de interação costumam me deixar mais animado e produtivo.' },
+            { id: 8, axis: 'EI', pole: 'I', fast: false, text: 'Ficar muito tempo em eventos sociais seguidos me deixa visivelmente esgotado, mesmo quando gosto das pessoas.' },
+            { id: 9, axis: 'EI', pole: 'E', fast: false, text: 'Gosto de trabalhar em equipe o tempo todo e trocar feedbacks rápidos ao longo do dia.' },
+            { id: 10, axis: 'EI', pole: 'I', fast: false, text: 'Costumo manter minha vida pessoal reservada até sentir um nível bem alto de intimidade.' },
+
+            // EIXO S / N (Percepção)
+            { id: 11, axis: 'SN', pole: 'S', fast: true, text: 'Confio mais em fatos concretos e experiências comprovadas do que em teorias abstratas.' },
+            { id: 12, axis: 'SN', pole: 'N', fast: true, text: 'Costumo enxergar padrões ocultos e imaginar como as coisas poderiam ser diferentes no futuro.' },
+            { id: 13, axis: 'SN', pole: 'S', fast: true, text: 'Ao aprender algo novo, prefiro um passo a passo prático com exemplos reais do que conceitos filosóficos.' },
+            { id: 14, axis: 'SN', pole: 'N', fast: true, text: 'Gosto de conversas que exploram hipóteses, metáforas e ideias inovadoras, mesmo sem aplicação imediata.' },
+            { id: 15, axis: 'SN', pole: 'S', fast: true, text: 'Percebo facilmente pequenos detalhes práticos no ambiente que outras pessoas costumam deixar passar.' },
+            { id: 16, axis: 'SN', pole: 'N', fast: false, text: 'Frequentemente me pego pensando em novos projetos e possibilidades antes mesmo de terminar o atual.' },
+            { id: 17, axis: 'SN', pole: 'S', fast: false, text: 'Prefiro aprimorar um método que já funciona bem em vez de reinventar a roda do zero.' },
+            { id: 18, axis: 'SN', pole: 'N', fast: false, text: 'Sinto tédio com tarefas muito repetitivas que não deixam espaço para criatividade ou visão estratégica.' },
+            { id: 19, axis: 'SN', pole: 'S', fast: false, text: 'Quando conto uma história, foco nos acontecimentos exatos na ordem em que ocorreram.' },
+            { id: 20, axis: 'SN', pole: 'N', fast: false, text: 'Sigo muito minha intuição e "pressentimentos" baseados em conexões rápidas que minha mente faz.' },
+
+            // EIXO T / F (Decisão)
+            { id: 21, axis: 'TF', pole: 'T', fast: true, text: 'Ao tomar uma decisão difícil, priorizo a lógica e os dados objetivos, mesmo que isso desagrade alguém.' },
+            { id: 22, axis: 'TF', pole: 'F', fast: true, text: 'Antes de escolher um caminho, penso cuidadosamente em como minha decisão vai afetar o bem-estar das pessoas envolvidas.' },
+            { id: 23, axis: 'TF', pole: 'T', fast: true, text: 'Em uma discussão, valorizo mais chegar à verdade dos fatos do que manter a harmonia do clima.' },
+            { id: 24, axis: 'TF', pole: 'F', fast: true, text: 'Percebo rapidamente o estado emocional das pessoas ao meu redor e me esforço para acolhê-las.' },
+            { id: 25, axis: 'TF', pole: 'T', fast: true, text: 'Prefiro receber um feedback direto e honesto sobre meus erros do que elogios suaves para não me magoar.' },
+            { id: 26, axis: 'TF', pole: 'F', fast: false, text: 'Meus valores pessoais e meu senso de empatia pesam mais do que regras frias na hora de julgar uma situação.' },
+            { id: 27, axis: 'TF', pole: 'T', fast: false, text: 'Consigo me distanciar emocionalmente de um problema para analisá-lo de forma imparcial e racional.' },
+            { id: 28, axis: 'TF', pole: 'F', fast: false, text: 'Conflitos interpessoais sem resolução costumam tirar minha paz e atrapalhar meu foco.' },
+            { id: 29, axis: 'TF', pole: 'T', fast: false, text: 'Quando um amigo desabafa sobre um problema, meu primeiro impulso é sugerir soluções práticas.' },
+            { id: 30, axis: 'TF', pole: 'F', fast: false, text: 'Acredito que a gentileza e o tato são tão importantes quanto ter razão em um debate.' },
+
+            // EIXO J / P (Estilo de Vida)
+            { id: 31, axis: 'JP', pole: 'J', fast: true, text: 'Gosto de planejar minha semana com antecedência e sinto alívio ao riscar itens de uma lista de tarefas.' },
+            { id: 32, axis: 'JP', pole: 'P', fast: true, text: 'Prefiro manter minha agenda aberta e decidir o que fazer conforme o ritmo e a inspiração do momento.' },
+            { id: 33, axis: 'JP', pole: 'J', fast: true, text: 'Prefiro resolver pendências e entregar projetos antes do prazo para não ficar com a sensação de algo inacabado.' },
+            { id: 34, axis: 'JP', pole: 'P', fast: true, text: 'Mudanças de planos de última hora não me incomodam; muitas vezes até acho divertido improvisar.' },
+            { id: 35, axis: 'JP', pole: 'J', fast: true, text: 'Sinto-me mais confortável quando as regras, os horários e as expectativas estão bem definidos desde o início.' },
+            { id: 36, axis: 'JP', pole: 'P', fast: false, text: 'Costumo trabalhar em picos de energia e criatividade, muitas vezes rendendo muito bem perto do prazo final.' },
+            { id: 37, axis: 'JP', pole: 'J', fast: false, text: 'Em viagens, gosto de ter um roteiro organizado com passeios e reservas definidos previamente.' },
+            { id: 38, axis: 'JP', pole: 'P', fast: false, text: 'Gosto de deixar as opções em aberto o máximo possível, pois sempre pode surgir uma alternativa melhor.' },
+            { id: 39, axis: 'JP', pole: 'J', fast: false, text: 'Manter meu espaço de trabalho e meus arquivos organizados é essencial para eu conseguir me concentrar.' },
+            { id: 40, axis: 'JP', pole: 'P', fast: false, text: 'Rotinas muito rígidas e previsíveis me fazem sentir preso ou desmotivado.' }
+        ];
+
+        /* ------------------------------------------------------------------
+           2. DICIONÁRIO DAS 8 FUNÇÕES COGNITIVAS
+        ------------------------------------------------------------------ */
+        const COGNITIVE_FUNCTIONS = {
+            Ni: { name: 'Intuição Introvertida', desc: 'Identifica padrões profundos, antecipa cenários futuros e sintetiza ideias complexas em uma visão clara.' },
+            Ne: { name: 'Intuição Extrovertida', desc: 'Explora múltiplas possibilidades, conecta conceitos distantes e gera ideias criativas com facilidade.' },
+            Si: { name: 'Sensação Introvertida', desc: 'Armazena experiências passadas com precisão, valoriza consistência, memória prática e métodos confiáveis.' },
+            Se: { name: 'Sensação Extrovertida', desc: 'Capta o momento presente com intensidade, reage com agilidade ao ambiente e aprecia experiências concretas.' },
+            Ti: { name: 'Pensamento Introvertido', desc: 'Constrói sistemas lógicos internos, busca coerência absoluta e entende como as coisas funcionam por dentro.' },
+            Te: { name: 'Pensamento Extrovertido', desc: 'Organiza recursos, define metas objetivas e aplica lógica prática para gerar resultados mensuráveis.' },
+            Fi: { name: 'Sentimento Introvertido', desc: 'Guia-se por valores autênticos e profundos, buscando integridade pessoal e significado emocional genuíno.' },
+            Fe: { name: 'Sentimento Extrovertido', desc: 'Sintoniza-se com o clima emocional do grupo, promove harmonia, empatia e conexões interpessoais.' }
+        };
+
+        /* ------------------------------------------------------------------
+           3. BANCO COMPLETO DOS 16 TIPOS DE PERSONALIDADE (PT-BR)
+        ------------------------------------------------------------------ */
+        const TEMPERAMENT_STYLES = {
+            Analistas: {
+                gradient: 'from-indigo-600 via-purple-600 to-violet-700',
+                badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/20',
+                icon: `<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>`
+            },
+            Diplomatas: {
+                gradient: 'from-emerald-600 via-teal-600 to-cyan-700',
+                badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/20',
+                icon: `<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+            },
+            Sentinelas: {
+                gradient: 'from-sky-600 via-blue-600 to-indigo-700',
+                badge: 'bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-500/20',
+                icon: `<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
+            },
+            Exploradores: {
+                gradient: 'from-amber-500 via-orange-600 to-rose-600',
+                badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/20',
+                icon: `<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+            }
+        };
+
+        const PERSONALITY_TYPES = {
+            INTJ: {
+                name: 'O Arquiteto',
+                temperament: 'Analistas',
+                tagline: 'Estrategistas visionários com um plano claro para transformar ideias complexas em realidade.',
+                description: 'Pessoas com o perfil INTJ combinam imaginação estratégica com forte foco em resultados. Costumam questionar convenções, buscar eficiência e enxergar vários passos à frente. Valorizam a autonomia intelectual e preferem construir sistemas sólidos e bem fundamentados.',
+                functions: ['Ni', 'Te', 'Fi', 'Se'],
+                strengths: ['Pensamento estratégico de longo prazo', 'Alta independência e foco', 'Capacidade de resolver problemas complexos', 'Determinação para cumprir metas ambiciosas'],
+                challenges: ['Podem parecer excessivamente críticos ou distantes', 'Impaciência com ineficiência ou falta de lógica', 'Dificuldade em lidar com conversas puramente superficiais'],
+                relationships: 'Nos relacionamentos, são leais, sinceros e valorizam conexões baseadas em admiração mútua e conversas inteligentes. Demonstram afeto mais por ações concretas e apoio estratégico do que por grandes gestos emotivos.',
+                work: 'Brilham em ambientes que oferecem autonomia, desafios intelectuais e espaço para inovar processos com base em mérito e competência.',
+                careers: ['Arquitetura de Software', 'Estratégia Empresarial', 'Ciência de Dados', 'Pesquisa Científica', 'Engenharia']
+            },
+            INTP: {
+                name: 'O Lógico',
+                temperament: 'Analistas',
+                tagline: 'Pensadores inovadores movidos por uma curiosidade insaciável por entender como tudo funciona.',
+                description: 'O perfil INTP é marcado pela análise profunda, criatividade conceitual e desejo de coerência lógica. Gostam de desmontar ideias para entender seus princípios fundamentais e adoram explorar teorias originais sem se prender a regras arbitrárias.',
+                functions: ['Ti', 'Ne', 'Si', 'Fe'],
+                strengths: ['Análise lógica precisa e imparcial', 'Originalidade e pensamento fora da caixa', 'Mente aberta para novas teorias', 'Calma em situações de crise'],
+                challenges: ['Tendência a procrastinar tarefas rotineiras', 'Dificuldade em finalizar projetos após resolver o desafio mental', 'Podem se isolar demais em seus próprios pensamentos'],
+                relationships: 'Valorizam parceiros que respeitem seu espaço e gostem de trocar ideias profundas. São companheiros descomplicados, honestos e livres de jogos emocionais, embora precisem lembrar de expressar seus sentimentos verbalmente.',
+                work: 'Preferem ambientes flexíveis, com pouca burocracia e liberdade para investigar, criar e solucionar enigmas técnicos ou conceituais.',
+                careers: ['Desenvolvimento de Sistemas', 'Pesquisa Acadêmica', 'Filosofia e Escrita', 'Análise de Segurança', 'Matemática Aplicada']
+            },
+            ENTJ: {
+                name: 'O Comandante',
+                temperament: 'Analistas',
+                tagline: 'Líderes ousados e estratégicos que transformam visão em execução com energia e clareza.',
+                description: 'Pessoas ENTJ têm facilidade natural para organizar pessoas, recursos e processos em direção a grandes objetivos. São diretas, decididas e motivadas por desafios que exigem liderança, visão de futuro e melhoria contínua.',
+                functions: ['Te', 'Ni', 'Se', 'Fi'],
+                strengths: ['Liderança natural e comunicação assertiva', 'Foco implacável em eficiência e metas', 'Rapidez para tomar decisões difíceis', 'Visão clara de oportunidades de crescimento'],
+                challenges: ['Podem ser percebidos como autoritários ou impacientes', 'Tendência a priorizar o trabalho acima do descanso', 'Dificuldade em lidar com indecisão ou sensibilidade excessiva'],
+                relationships: 'Levam os relacionamentos a sério e buscam crescimento conjunto. São protetores, diretos e investem energia para construir um futuro sólido, precisando apenas cuidar para ouvir o lado emocional sem tentar "consertar" tudo na hora.',
+                work: 'Prosperam em posições de liderança, gestão de projetos estratégicos e empreendedorismo, onde possam tomar decisões e ver impacto real.',
+                careers: ['Gestão Executiva', 'Empreendedorismo', 'Consultoria Estratégica', 'Direito Corporativo', 'Gestão de Produtos']
+            },
+            ENTP: {
+                name: 'O Inovador',
+                temperament: 'Analistas',
+                tagline: 'Mentes ágeis e questionadoras que adoram desafiar o status quo e gerar novas ideias.',
+                description: 'O perfil ENTP combina raciocínio rápido com uma criatividade contagiante. Adoram debater ideias sob diferentes ângulos, conectar temas inesperados e encontrar soluções engenhosas onde outros só veem obstáculos.',
+                functions: ['Ne', 'Ti', 'Fe', 'Si'],
+                strengths: ['Criatividade e rapidez de raciocínio', 'Excelente capacidade de argumentação e improviso', 'Entusiasmo contagiante por novos projetos', 'Facilidade para enxergar falhas em sistemas'],
+                challenges: ['Perda de interesse na fase de execução repetitiva', 'Tendência a debater apenas pelo prazer intelectual', 'Dificuldade com rotinas rígidas e microgerenciamento'],
+                relationships: 'Trazem humor, espontaneidade e estímulo intelectual constante. Gostam de parceiros curiosos e seguros de si, que apreciem boas conversas e novas aventuras.',
+                work: 'Rendem melhor em ambientes dinâmicos, criativos e inovadores, onde possam propor soluções novas e colaborar com equipes multidisciplinares.',
+                careers: ['Publicidade e Criação', 'Inovação e Startups', 'Consultoria', 'Jornalismo Investigativo', 'Design de Experiência']
+            },
+            INFJ: {
+                name: 'O Conselheiro',
+                temperament: 'Diplomatas',
+                tagline: 'Idealistas profundos e intuitivos que buscam propósito genuíno e impacto positivo no mundo.',
+                description: 'Pessoas INFJ unem sensibilidade empática com uma visão estruturada de futuro. Costumam compreender as motivações humanas com facilidade e desejam que suas ações estejam sempre alinhadas aos seus valores mais profundos.',
+                functions: ['Ni', 'Fe', 'Ti', 'Se'],
+                strengths: ['Empatia profunda e escuta acolhedora', 'Visão clara de propósito e significado', 'Criatividade aliada à organização', 'Forte integridade e compromisso ético'],
+                challenges: ['Tendência ao perfeccionismo e autocrítica', 'Esgotamento ao absorver os problemas dos outros', 'Dificuldade em impor limites claros'],
+                relationships: 'Buscam conexões autênticas, profundas e duradouras. São extremamente dedicados e atentos às necessidades do outro, valorizando sinceridade emocional e respeito mútuo.',
+                work: 'Encontram realização em carreiras com propósito social, desenvolvimento humano, escrita ou estratégias criativas que ajudem pessoas.',
+                careers: ['Psicologia', 'Design Educacional', 'Escrita e Roteiro', 'Recursos Humanos', 'Consultoria de Impacto Social']
+            },
+            INFP: {
+                name: 'O Mediador',
+                temperament: 'Diplomatas',
+                tagline: 'Almas criativas, empáticas e guiadas por valores autênticos e imaginação rica.',
+                description: 'O perfil INFP enxerga o mundo pelas lentes do significado, da beleza e da empatia. São pessoas gentis, reflexivas e fiéis ao que acreditam, frequentemente expressando sua visão única por meio da arte, da escrita ou do cuidado com os outros.',
+                functions: ['Fi', 'Ne', 'Si', 'Te'],
+                strengths: ['Autenticidade e fidelidade aos próprios valores', 'Imaginação fértil e sensibilidade artística', 'Compreensão acolhedora e sem julgamentos', 'Paixão genuína pelas causas que abraçam'],
+                challenges: ['Tendência a idealizar demais pessoas ou situações', 'Dificuldade com críticas muito duras ou ambientes hostis', 'Adiar tarefas burocráticas ou excessivamente práticas'],
+                relationships: 'São parceiros carinhosos, leais e profundamente românticos. Valorizam harmonia, conversas sinceras e espaço para que ambos possam ser exatamente quem são.',
+                work: 'Florescem em ambientes colaborativos, humanos e criativos, onde seu trabalho tenha significado pessoal e liberdade de expressão.',
+                careers: ['Design Gráfico e Ilustração', 'Psicologia e Aconselhamento', 'Redação e Literatura', 'Produção Cultural', 'Educação']
+            },
+            ENFJ: {
+                name: 'O Protagonista',
+                temperament: 'Diplomatas',
+                tagline: 'Líderes carismáticos e inspiradores que enxergam o melhor potencial em cada pessoa.',
+                description: 'Pessoas ENFJ têm um talento natural para conectar, motivar e unir grupos em torno de um propósito comum. Combinam empatia genuína com organização, sendo ótimos comunicadores e mentores.',
+                functions: ['Fe', 'Ni', 'Se', 'Ti'],
+                strengths: ['Carisma natural e comunicação envolvente', 'Habilidade de inspirar e desenvolver pessoas', 'Organização voltada para metas coletivas', 'Alta inteligência emocional'],
+                challenges: ['Assumir responsabilidades demais pelos outros', 'Sensibilidade elevada a conflitos ou rejeição', 'Esquecer de cuidar das próprias necessidades'],
+                relationships: 'São calorosos, dedicados e muito presentes. Investem energia na comunicação aberta e no crescimento mútuo, criando relações cheias de apoio e afeto.',
+                work: 'Destacam-se em papéis que envolvem liderança humanizada, ensino, comunicação, gestão de pessoas e projetos de impacto.',
+                careers: ['Gestão de Pessoas', 'Docência e Mentoria', 'Comunicação e Relações Públicas', 'Liderança de Equipes', 'Coaching']
+            },
+            ENFP: {
+                name: 'O Ativista',
+                temperament: 'Diplomatas',
+                tagline: 'Espíritos livres, entusiasmados e criativos que transformam conexões em novas possibilidades.',
+                description: 'O perfil ENFP irradia curiosidade, calor humano e criatividade. Adoram conhecer pessoas diferentes, explorar ideias inspiradoras e trazer energia positiva para qualquer ambiente, sempre buscando autenticidade.',
+                functions: ['Ne', 'Fi', 'Te', 'Si'],
+                strengths: ['Entusiasmo contagiante e otimismo', 'Facilidade para criar conexões genuínas', 'Criatividade e adaptabilidade', 'Empatia aliada à visão de possibilidades'],
+                challenges: ['Dificuldade em manter foco em uma única tarefa longa', 'Desmotivação com burocracia e rotinas rígidas', 'Tendência a se comprometer com projetos demais'],
+                relationships: 'São parceiros vibrantes, afetuosos e cheios de ideias. Valorizam liberdade, apoio emocional e conversas que vão do humor leve a reflexões profundas sobre a vida.',
+                work: 'Rendem ao máximo em ambientes dinâmicos, criativos e colaborativos, com variedade de desafios e contato humano.',
+                careers: ['Marketing e Branding', 'Comunicação Audiovisual', 'Empreendedorismo Criativo', 'Relações Públicas', 'Facilitação de Projetos']
+            },
+            ISTJ: {
+                name: 'O Logístico',
+                temperament: 'Sentinelas',
+                tagline: 'Pessoas práticas, confiáveis e metódicas que honram compromissos com excelência.',
+                description: 'O perfil ISTJ valoriza responsabilidade, clareza e fatos concretos. São organizados, persistentes e extremamente confiáveis: quando assumem uma tarefa, entregam com precisão, pontualidade e atenção aos detalhes.',
+                functions: ['Si', 'Te', 'Fi', 'Ne'],
+                strengths: ['Confiabilidade e alto senso de dever', 'Organização e atenção rigorosa aos detalhes', 'Decisões práticas baseadas em fatos', 'Estabilidade emocional sob pressão'],
+                challenges: ['Resistência a mudanças bruscas sem justificativa clara', 'Tendência a ser rígido consigo mesmo e com regras', 'Dificuldade em expressar vulnerabilidades'],
+                relationships: 'Demonstram amor por meio de lealdade, estabilidade e atos práticos de cuidado. São parceiros íntegros que valorizam acordos claros e respeito mútuo.',
+                work: 'Brilham em ambientes estruturados onde precisão, planejamento, ética e cumprimento de prazos são altamente valorizados.',
+                careers: ['Contabilidade e Finanças', 'Auditoria e Compliance', 'Engenharia de Processos', 'Administração', 'Gestão de Operações']
+            },
+            ISFJ: {
+                name: 'O Defensor',
+                temperament: 'Sentinelas',
+                tagline: 'Protetores dedicados e atenciosos, sempre prontos para cuidar de quem amam.',
+                description: 'Pessoas ISFJ combinam empatia calorosa com um olhar prático e organizado. Lembram de detalhes importantes sobre as pessoas ao seu redor e trabalham silenciosamente para manter o ambiente harmonioso, seguro e acolhedor.',
+                functions: ['Si', 'Fe', 'Ti', 'Ne'],
+                strengths: ['Lealdade, gentileza e atenção genuína', 'Organização prática e confiabilidade', 'Paciência e excelente memória para detalhes', 'Forte senso de responsabilidade'],
+                challenges: ['Dificuldade em dizer "não" e impor limites', 'Evitar conflitos necessários para manter a paz', 'Subestimar as próprias conquistas'],
+                relationships: 'São parceiros extremamente cuidadosos, fiéis e dedicados. Valorizam segurança emocional, gestos de carinho cotidianos e a construção de um lar acolhedor.',
+                work: 'Destacam-se em funções que unem organização, atendimento humano e suporte confiável, trazendo estabilidade para qualquer equipe.',
+                careers: ['Enfermagem e Saúde', 'Pedagogia', 'Administração e Suporte', 'Serviço Social', 'Atendimento ao Cliente']
+            },
+            ESTJ: {
+                name: 'O Executivo',
+                temperament: 'Sentinelas',
+                tagline: 'Administradores objetivos e dedicados que trazem ordem, clareza e resultados.',
+                description: 'O perfil ESTJ é sinônimo de organização prática, liderança direta e compromisso com a comunidade. Gostam de estruturar processos, definir responsabilidades claras e garantir que tudo funcione conforme o planejado.',
+                functions: ['Te', 'Si', 'Ne', 'Fi'],
+                strengths: ['Excelente capacidade de organização e execução', 'Comunicação clara, direta e honesta', 'Forte senso de ética e responsabilidade', 'Habilidade para liderar equipes rumo a metas'],
+                challenges: ['Podem parecer inflexíveis diante de métodos diferentes', 'Impaciência com desorganização ou lentidão', 'Dificuldade em relaxar quando há pendências'],
+                relationships: 'São leais, protetores e transparentes. Gostam de estabilidade, tradições compartilhadas e demonstram afeto garantindo segurança e apoio prático.',
+                work: 'Prosperam em cargos de gestão, coordenação de operações, direito e finanças, onde liderança firme e organização geram grandes resultados.',
+                careers: ['Gestão de Projetos', 'Administração de Empresas', 'Direito', 'Finanças Corporativas', 'Logística']
+            },
+            ESFJ: {
+                name: 'O Cônsul',
+                temperament: 'Sentinelas',
+                tagline: 'Pessoas acolhedoras, sociáveis e prestativas que fortalecem laços e comunidades.',
+                description: 'Pessoas ESFJ têm um talento especial para fazer todos se sentirem bem-vindos. Valorizam harmonia, cooperação e cuidado prático, sendo muitas vezes o coração social de suas famílias, grupos de amigos e equipes de trabalho.',
+                functions: ['Fe', 'Si', 'Ne', 'Ti'],
+                strengths: ['Calor humano e facilidade de relacionamento', 'Senso prático de organização e cuidado', 'Lealdade e espírito de equipe', 'Atenção constante ao bem-estar coletivo'],
+                challenges: ['Preocupação excessiva com a aprovação alheia', 'Dificuldade em lidar com críticas impessoais', 'Resistência a mudanças que quebrem a harmonia'],
+                relationships: 'São parceiros afetuosos, presentes e comprometidos. Valorizam celebrações, diálogo constante e gestos concretos que demonstrem carinho e parceria.',
+                work: 'Rendem muito bem em ambientes colaborativos, organizados e voltados para pessoas, onde possam ajudar e coordenar atividades.',
+                careers: ['Recursos Humanos', 'Produção de Eventos', 'Educação', 'Saúde e Bem-estar', 'Gestão Comercial']
+            },
+            ISTP: {
+                name: 'O Virtuoso',
+                temperament: 'Exploradores',
+                tagline: 'Mentes práticas e observadoras que dominam ferramentas, sistemas e soluções ágeis.',
+                description: 'O perfil ISTP combina raciocínio lógico frio com habilidade prática no mundo real. Adoram entender mecanismos, testar coisas na prática e resolver problemas urgentes com calma, autonomia e zero drama.',
+                functions: ['Ti', 'Se', 'Ni', 'Fe'],
+                strengths: ['Calma e agilidade para resolver crises', 'Raciocínio lógico prático e direto', 'Alta autonomia e adaptabilidade', 'Facilidade com tecnologia, mecânica ou técnicas manuais'],
+                challenges: ['Dificuldade em falar sobre emoções profundas', 'Tédio rápido com rotinas longas e previsíveis', 'Podem parecer reservados demais ou difíceis de ler'],
+                relationships: 'Valorizam leveza, liberdade e experiências compartilhadas. Demonstram carinho ajudando de forma prática e respeitando a independência do parceiro.',
+                work: 'Preferem trabalhos dinâmicos, técnicos ou hands-on, com autonomia e resultados tangíveis, longe de reuniões intermináveis.',
+                careers: ['Engenharia', 'Tecnologia e Infraestrutura', 'Design Industrial', 'Aviação e Logística', 'Análise Técnica']
+            },
+            ISFP: {
+                name: 'O Aventureiro',
+                temperament: 'Exploradores',
+                tagline: 'Artistas sensíveis e espontâneos que vivem o presente com autenticidade e beleza.',
+                description: 'Pessoas ISFP têm um olhar estético apurado e uma sensibilidade genuína. Preferem expressar quem são por meio de escolhas autênticas, experiências sensoriais e gestos gentis, valorizando a liberdade de seguir seu próprio ritmo.',
+                functions: ['Fi', 'Se', 'Ni', 'Te'],
+                strengths: ['Sensibilidade estética e criatividade prática', 'Gentileza, empatia e mente aberta', 'Presença plena no momento atual', 'Autenticidade sem necessidade de chamar atenção'],
+                challenges: ['Dificuldade com planejamento rígido de longo prazo', 'Evitar confrontos diretos mesmo quando necessários', 'Sensibilidade elevada a ambientes muito competitivos'],
+                relationships: 'São parceiros carinhosos, leais e atentos aos pequenos detalhes. Gostam de viver bons momentos juntos e valorizam aceitação genuína sem cobranças excessivas.',
+                work: 'Florescem em áreas criativas, visuais, artesanais ou de cuidado, onde haja flexibilidade e alinhamento com seus valores.',
+                careers: ['Design e Moda', 'Fotografia e Audiovisual', 'Gastronomia', 'Fisioterapia e Bem-estar', 'Artes Visuais']
+            },
+            ESTP: {
+                name: 'O Empreendedor',
+                temperament: 'Exploradores',
+                tagline: 'Pessoas enérgicas, perspicazes e voltadas para a ação que abraçam desafios no momento.',
+                description: 'O perfil ESTP tem leitura rápida do ambiente e adora transformar ideias em ação imediata. São comunicativos, práticos, corajosos e excelentes em negociar, improvisar e aproveitar oportunidades reais.',
+                functions: ['Se', 'Ti', 'Fe', 'Ni'],
+                strengths: ['Iniciativa, energia e coragem para agir', 'Excelente capacidade de negociação e improviso', 'Observação aguçada do que acontece ao redor', 'Praticidade e bom humor'],
+                challenges: ['Impaciência com teorias longas ou burocracia', 'Tendência a agir antes de avaliar riscos de longo prazo', 'Dificuldade com tarefas repetitivas'],
+                relationships: 'Trazem diversão, energia e espontaneidade para a relação. Gostam de parceiros ativos e diretos, que topem novas experiências e valorizem a transparência.',
+                work: 'Destacam-se em ambientes acelerados, comerciais e competitivos, onde rapidez de resposta e resultados concretos fazem a diferença.',
+                careers: ['Vendas e Negociação', 'Empreendedorismo', 'Mercado Financeiro', 'Esportes e Treinamento', 'Produção de Eventos']
+            },
+            ESFP: {
+                name: 'O Animador',
+                temperament: 'Exploradores',
+                tagline: 'Pessoas vibrantes, generosas e espontâneas que trazem leveza e alegria por onde passam.',
+                description: 'O perfil ESFP celebra a vida, as pessoas e o momento presente. São expressivos, acolhedores e práticos, com facilidade natural para engajar grupos, criar climas positivos e transformar situações comuns em experiências memoráveis.',
+                functions: ['Se', 'Fi', 'Te', 'Ni'],
+                strengths: ['Carisma, entusiasmo e calor humano', 'Facilidade para improvisar e se adaptar', 'Senso estético e talento para entreter', 'Generosidade e apoio prático aos amigos'],
+                challenges: ['Dificuldade em manter foco em planejamentos longos', 'Evitar conversas pesadas ou conflitos prolongados', 'Fácil distração com novidades'],
+                relationships: 'São parceiros afetuosos, divertidos e muito presentes. Adoram surpreender quem amam e criar memórias felizes juntos.',
+                work: 'Rendem melhor em ambientes dinâmicos, sociais e criativos, com contato direto com pessoas e liberdade para usar sua expressividade.',
+                careers: ['Comunicação e Mídia', 'Turismo e Hotelaria', 'Eventos e Entretenimento', 'Relações Públicas', 'Moda e Varejo']
+            }
+        };
+
+        /* ------------------------------------------------------------------
+           4. ESTADO DA APLICAÇÃO
+        ------------------------------------------------------------------ */
+        let selectedMode = 'full'; // 'fast' (20) ou 'full' (40)
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let answers = {}; // { questionId: 1..5 }
+        let lastResult = null;
+        let autoAdvanceTimer = null;
+
+        const LIKERT_LABELS = [
+            { value: 1, label: 'Discordo totalmente', color: 'hover:border-rose-400 dark:hover:border-rose-500/70' },
+            { value: 2, label: 'Discordo', color: 'hover:border-orange-400 dark:hover:border-orange-500/70' },
+            { value: 3, label: 'Neutro', color: 'hover:border-slate-400 dark:hover:border-slate-500' },
+            { value: 4, label: 'Concordo', color: 'hover:border-emerald-400 dark:hover:border-emerald-500/70' },
+            { value: 5, label: 'Concordo totalmente', color: 'hover:border-indigo-400 dark:hover:border-indigo-500/70' }
+        ];
+
+        /* ------------------------------------------------------------------
+           5. FUNÇÕES DE TEMA E NAVEGAÇÃO
+        ------------------------------------------------------------------ */
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('p16_theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('p16_theme', 'dark');
+            }
+        }
+
+        // Inicializa tema salvo (padrão: escuro sofisticado)
+        (function initTheme() {
+            const saved = localStorage.getItem('p16_theme');
+            if (saved === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+
+        function showView(viewId) {
+            ['view-home', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            const target = document.getElementById(viewId);
+            target.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            clearTimeout(autoAdvanceTimer);
+            showView('view-home');
+        }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            const fastBtn = document.getElementById('mode-fast');
+            const fullBtn = document.getElementById('mode-full');
+
+            const activeClasses = ['border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30', 'shadow-md', 'shadow-indigo-500/10'];
+            const inactiveClasses = ['border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-900/70'];
+
+            if (mode === 'fast') {
+                fastBtn.classList.add(...activeClasses);
+                fastBtn.classList.remove(...inactiveClasses);
+                fullBtn.classList.remove(...activeClasses);
+                fullBtn.classList.add(...inactiveClasses);
+            } else {
+                fullBtn.classList.add(...activeClasses);
+                fullBtn.classList.remove(...inactiveClasses);
+                fastBtn.classList.remove(...activeClasses);
+                fastBtn.classList.add(...inactiveClasses);
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           6. LÓGICA DO QUIZ
+        ------------------------------------------------------------------ */
+        function startQuiz() {
+            answers = {};
+            currentIndex = 0;
+
+            // Seleciona perguntas conforme o modo
+            const pool = selectedMode === 'fast'
+                ? QUESTIONS_BANK.filter(q => q.fast)
+                : [...QUESTIONS_BANK];
+
+            // Intercala os eixos (EI, SN, TF, JP) para uma experiência mais natural
+            const byAxis = {
+                EI: pool.filter(q => q.axis === 'EI'),
+                SN: pool.filter(q => q.axis === 'SN'),
+                TF: pool.filter(q => q.axis === 'TF'),
+                JP: pool.filter(q => q.axis === 'JP')
+            };
+
+            activeQuestions = [];
+            const maxLen = Math.max(byAxis.EI.length, byAxis.SN.length, byAxis.TF.length, byAxis.JP.length);
+            for (let i = 0; i < maxLen; i++) {
+                if (byAxis.EI[i]) activeQuestions.push(byAxis.EI[i]);
+                if (byAxis.SN[i]) activeQuestions.push(byAxis.SN[i]);
+                if (byAxis.TF[i]) activeQuestions.push(byAxis.TF[i]);
+                if (byAxis.JP[i]) activeQuestions.push(byAxis.JP[i]);
+            }
+
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            const total = activeQuestions.length;
+            const answeredCount = Object.keys(answers).length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('quiz-counter').textContent = `Pergunta ${currentIndex + 1} de ${total}`;
+            document.getElementById('quiz-percent').textContent = `${pct}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            // Animação suave no texto
+            const qText = document.getElementById('question-text');
+            qText.textContent = q.text;
+
+            const container = document.getElementById('likert-options');
+            container.innerHTML = '';
+
+            const currentVal = answers[q.id];
+
+            LIKERT_LABELS.forEach(opt => {
+                const isSelected = currentVal === opt.value;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(q.id, opt.value);
+                btn.className = `w-full p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-3 ${
+                    isSelected
+                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-200 shadow-sm'
+                        : `border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 ${opt.color}`
+                }`;
+
+                btn.innerHTML = `
+                    <span class="font-medium text-sm sm:text-base">${opt.label}</span>
+                    <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? 'border-indigo-500 bg-indigo-500' : 'border-slate-300 dark:border-slate-600'
+                    }">
+                        ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                    </span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Estado dos botões de navegação
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('btn-next');
+            const nextLabel = document.getElementById('btn-next-label');
+            nextBtn.disabled = currentVal === undefined;
+            nextLabel.textContent = currentIndex === total - 1 ? 'Ver Resultado' : 'Avançar';
+        }
+
+        function selectAnswer(questionId, value) {
+            clearTimeout(autoAdvanceTimer);
+            answers[questionId] = value;
+            renderQuestion();
+
+            // Avanço automático suave após breve feedback visual
+            autoAdvanceTimer = setTimeout(() => {
+                if (currentIndex < activeQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 260);
+        }
+
+        function prevQuestion() {
+            clearTimeout(autoAdvanceTimer);
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            clearTimeout(autoAdvanceTimer);
+            const q = activeQuestions[currentIndex];
+            if (answers[q.id] === undefined) return;
+
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           7. CÁLCULO PRECISO DOS 4 EIXOS E RENDERIZAÇÃO DO RESULTADO
+        ------------------------------------------------------------------ */
+        function finishQuiz() {
+            const axesConfig = [
+                { key: 'EI', first: 'E', second: 'I', firstName: 'Extroversão', secondName: 'Introversão', title: 'Energia' },
+                { key: 'SN', first: 'S', second: 'N', firstName: 'Sensação', secondName: 'Intuição', title: 'Percepção' },
+                { key: 'TF', first: 'T', second: 'F', firstName: 'Pensamento', secondName: 'Sentimento', title: 'Decisão' },
+                { key: 'JP', first: 'J', second: 'P', firstName: 'Julgamento', secondName: 'Percepção', title: 'Estilo de Vida' }
+            ];
+
+            let code = '';
+            const axisResults = [];
+            const balancedAxes = [];
+
+            axesConfig.forEach(cfg => {
+                const qs = activeQuestions.filter(q => q.axis === cfg.key);
+                let diff = 0; // varia de -2*N até +2*N
+
+                qs.forEach(q => {
+                    const score = answers[q.id] || 3; // 1..5
+                    const centered = score - 3; // -2..+2
+                    if (q.pole === cfg.first) {
+                        diff += centered;
+                    } else {
+                        diff -= centered;
+                    }
+                });
+
+                const maxDiff = qs.length * 2;
+                const firstPct = Math.round(((diff + maxDiff) / (maxDiff * 2)) * 100);
+                const secondPct = 100 - firstPct;
+
+                const winner = firstPct >= 50 ? cfg.first : cfg.second;
+                code += winner;
+
+                const isBalanced = firstPct >= 45 && firstPct <= 55;
+                if (isBalanced) {
+                    balancedAxes.push(`${cfg.title} (${cfg.firstName} ${firstPct}% / ${cfg.secondName} ${secondPct}%)`);
+                }
+
+                axisResults.push({
+                    ...cfg,
+                    firstPct,
+                    secondPct,
+                    winner,
+                    isBalanced
+                });
+            });
+
+            lastResult = { code, axisResults, balancedAxes };
+            renderResult(lastResult);
+            showView('view-result');
+        }
+
+        function renderResult(res) {
+            const data = PERSONALITY_TYPES[res.code];
+            const style = TEMPERAMENT_STYLES[data.temperament];
+
+            // Hero Card
+            const hero = document.getElementById('result-hero');
+            hero.className = `relative overflow-hidden rounded-3xl p-6 sm:p-10 text-white shadow-2xl bg-gradient-to-br ${style.gradient}`;
+            document.getElementById('result-icon').innerHTML = style.icon;
+            document.getElementById('result-temperament').textContent = `Temperamento: ${data.temperament}`;
+            document.getElementById('result-code').textContent = res.code;
+            document.getElementById('result-name').textContent = data.name;
+            document.getElementById('result-tagline').textContent = data.tagline;
+
+            // Alerta de Eixos Equilibrados
+            const balancedBox = document.getElementById('balanced-alert');
+            if (res.balancedAxes.length > 0) {
+                balancedBox.classList.remove('hidden');
+                balancedBox.innerHTML = `
+                    <strong class="font-semibold">Preferência flexível detectada:</strong> Você apresentou um equilíbrio próximo de 50/50 em <strong>${res.balancedAxes.join(', ')}</strong>. Isso indica que você transita com facilidade entre os dois polos desse traço dependendo do contexto.
+                `;
+            } else {
+                balancedBox.classList.add('hidden');
+            }
+
+            // Barras dos 4 Eixos
+            const barsContainer = document.getElementById('axes-bars');
+            barsContainer.innerHTML = '';
+
+            res.axisResults.forEach(ax => {
+                const isFirstWinner = ax.firstPct >= 50;
+                const row = document.createElement('div');
+                row.className = 'space-y-2';
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-1.5 ${isFirstWinner ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}">
+                            <span>${ax.firstName} (${ax.first})</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs">${ax.firstPct}%</span>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 hidden sm:inline">
+                            ${ax.title} ${ax.isBalanced ? '• Equilibrado' : ''}
+                        </span>
+                        <div class="flex items-center gap-1.5 ${!isFirstWinner ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}">
+                            <span class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs">${ax.secondPct}%</span>
+                            <span>${ax.secondName} (${ax.second})</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex p-0.5 gap-0.5">
+                        <div class="h-full rounded-l-full transition-all duration-700 ${isFirstWinner ? 'bg-gradient-to-r from-indigo-500 to-purple-500' : 'bg-slate-300 dark:bg-slate-700'}" style="width: ${ax.firstPct}%"></div>
+                        <div class="h-full rounded-r-full transition-all duration-700 ${!isFirstWinner ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-slate-300 dark:bg-slate-700'}" style="width: ${ax.secondPct}%"></div>
+                    </div>
+                `;
+                barsContainer.appendChild(row);
+            });
+
+            // Descrição
+            document.getElementById('result-description').textContent = data.description;
+
+            // Funções Cognitivas
+            const fnRoles = ['Dominante', 'Auxiliar', 'Terciária', 'Inferior'];
+            const fnContainer = document.getElementById('result-functions');
+            fnContainer.innerHTML = '';
+            data.functions.forEach((fnCode, idx) => {
+                const fnInfo = COGNITIVE_FUNCTIONS[fnCode];
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${idx + 1}. ${fnRoles[idx]}</span>
+                        <span class="font-display font-extrabold text-sm px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${fnCode}</span>
+                    </div>
+                    <h4 class="font-bold text-sm">${fnInfo.name}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${fnInfo.desc}</p>
+                `;
+                fnContainer.appendChild(card);
+            });
+
+            // Pontos Fortes
+            document.getElementById('result-strengths').innerHTML = data.strengths
+                .map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">•</span><span>${item}</span></li>`)
+                .join('');
+
+            // Desafios
+            document.getElementById('result-challenges').innerHTML = data.challenges
+                .map(item => `<li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>${item}</span></li>`)
+                .join('');
+
+            // Relacionamentos e Trabalho
+            document.getElementById('result-relationships').textContent = data.relationships;
+            document.getElementById('result-work').textContent = data.work;
+            document.getElementById('result-careers').innerHTML = data.careers
+                .map(c => `<span class="px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">${c}</span>`)
+                .join('');
+        }
+
+        /* ------------------------------------------------------------------
+           8. COPIAR RESUMO DO RESULTADO (COM FALLBACK SEGURO PARA IFRAME)
+        ------------------------------------------------------------------ */
+        function copyResultSummary() {
+            if (!lastResult) return;
+            const data = PERSONALITY_TYPES[lastResult.code];
+            const axesText = lastResult.axisResults
+                .map(ax => `• ${ax.title}: ${ax.firstName} ${ax.firstPct}% | ${ax.secondName} ${ax.secondPct}%`)
+                .join('\n');
+
+            const summary = `🧠 Meu Resultado no Teste de Personalidade (16 Tipos):\n\n` +
+                `✨ ${lastResult.code} — ${data.name} (${data.temperament})\n` +
+                `"${data.tagline}"\n\n` +
+                `📊 Meus Eixos:\n${axesText}\n\n` +
+                `🧩 Funções Cognitivas: ${data.functions.join(' → ')}`;
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = summary;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'Copiado com sucesso!';
+                setTimeout(() => {
+                    btnText.textContent = 'Copiar Resumo do Resultado';
+                }, 2500);
+            } catch (err) {
+                console.error('Erro ao copiar resumo:', err);
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           9. MODAL "EXPLORAR OS 16 TIPOS"
+        ------------------------------------------------------------------ */
+        function openExploreModal() {
+            const modal = document.getElementById('modal-explore');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            showExploreList();
+        }
+
+        function closeExploreModal() {
+            const modal = document.getElementById('modal-explore');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fecha modal ao clicar fora
+        document.getElementById('modal-explore').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-explore') closeExploreModal();
+        });
+
+        function showExploreList() {
+            document.getElementById('modal-title').textContent = 'Explorar os 16 Tipos de Personalidade';
+            document.getElementById('modal-back-btn').classList.add('hidden');
+
+            const body = document.getElementById('modal-body');
+            body.innerHTML = '';
+
+            const groups = ['Analistas', 'Diplomatas', 'Sentinelas', 'Exploradores'];
+            groups.forEach(group => {
+                const types = Object.entries(PERSONALITY_TYPES).filter(([, info]) => info.temperament === group);
+                const style = TEMPERAMENT_STYLES[group];
+
+                const section = document.createElement('div');
+                section.className = 'space-y-3';
+                section.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold border ${style.badge}">${group}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        ${types.map(([code, info]) => `
+                            <button onclick="showTypeDetailInModal('${code}')" class="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 transition-all group">
+                                <div class="font-display font-extrabold text-lg text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">${code}</div>
+                                <div class="font-bold text-sm text-slate-800 dark:text-slate-100">${info.name}</div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${info.tagline}</p>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                body.appendChild(section);
+            });
+        }
+
+        function showTypeDetailInModal(code) {
+            const info = PERSONALITY_TYPES[code];
+            const style = TEMPERAMENT_STYLES[info.temperament];
+
+            document.getElementById('modal-title').textContent = `${code} — ${info.name}`;
+            document.getElementById('modal-back-btn').classList.remove('hidden');
+
+            const fnRoles = ['Dominante', 'Auxiliar', 'Terciária', 'Inferior'];
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <div class="p-6 rounded-2xl bg-gradient-to-br ${style.gradient} text-white space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">${info.temperament}</span>
+                    <h4 class="font-display text-3xl font-extrabold">${code} • ${info.name}</h4>
+                    <p class="text-sm text-white/90">${info.tagline}</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h5 class="font-display font-bold text-base">Visão Geral</h5>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${info.description}</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h5 class="font-display font-bold text-base">Funções Cognitivas</h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${info.functions.map((fn, i) => `
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">${fnRoles[i]}</span>
+                                    <span class="font-bold text-xs px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">${fn}</span>
+                                </div>
+                                <div class="font-semibold text-xs">${COGNITIVE_FUNCTIONS[fn].name}</div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${COGNITIVE_FUNCTIONS[fn].desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-2">
+                        <h5 class="font-bold text-sm text-emerald-700 dark:text-emerald-400">Pontos Fortes</h5>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                            ${info.strengths.map(s => `<li>• ${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-2">
+                        <h5 class="font-bold text-sm text-amber-700 dark:text-amber-400">Desafios</h5>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                            ${info.challenges.map(c => `<li>• ${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-300">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 space-y-1.5">
+                        <h5 class="font-bold text-sm text-slate-800 dark:text-slate-100">Relacionamentos</h5>
+                        <p class="leading-relaxed">${info.relationships}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 space-y-1.5">
+                        <h5 class="font-bold text-sm text-slate-800 dark:text-slate-100">Trabalho e Carreiras</h5>
+                        <p class="leading-relaxed">${info.work}</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            ${info.careers.map(c => `<span class="px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300">${c}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
